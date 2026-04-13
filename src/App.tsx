@@ -216,7 +216,7 @@ export default function App() {
             <motion.a 
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              href="./nawafalsolieacv2.pdf" download="nawafalsolieacv2.pdf"
+              href="/nawafalsolieacv2.pdf" download="nawafalsolieacv2.pdf"
               className={`px-6 py-3 border font-medium rounded-full transition-all shadow-sm flex items-center gap-2 ${isDark ? "bg-zinc-900 text-white border-zinc-800 hover:bg-zinc-800" : "bg-white text-zinc-900 border-zinc-200 hover:bg-zinc-50"}`}
             >
               <Download className="w-4 h-4" />
