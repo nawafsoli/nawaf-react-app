@@ -216,7 +216,7 @@ export default function App() {
             <motion.a 
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              href="./nawafalsolieacv2.pdf"
+              href="./nawafalsolieacv2.pdf" download="nawafalsolieacv2.pdf"
               className={`px-6 py-3 border font-medium rounded-full transition-all shadow-sm flex items-center gap-2 ${isDark ? "bg-zinc-900 text-white border-zinc-800 hover:bg-zinc-800" : "bg-white text-zinc-900 border-zinc-200 hover:bg-zinc-50"}`}
             >
               <Download className="w-4 h-4" />
@@ -236,7 +236,9 @@ export default function App() {
               <motion.a 
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 whileTap={{ scale: 0.9 }}
-                href="#https://github.com/nawafsoli" 
+                href="https://github.com/nawafsoli" 
+                target="_blank" 
+                rel="noopener noreferrer" 
                 className={`p-3 border rounded-full transition-all shadow-sm ${isDark ? "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white" : "bg-white border-zinc-200 text-zinc-600 hover:text-zinc-900"}`}
               >
                 <Github className="w-5 h-5" />
