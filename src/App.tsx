@@ -1,0 +1,401 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { 
+  Github, 
+  Linkedin, 
+  Mail, 
+  ExternalLink, 
+  Cloud, 
+  Code2, 
+  Database, 
+  Layout, 
+  Server, 
+  Cpu, 
+  Award,
+  ChevronRight,
+  MapPin,
+  Phone,
+  Download,
+  Sun,
+  Moon,
+  Zap,
+  Layers,
+  Activity,
+  Wind
+} from "lucide-react";
+
+const fadeIn = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.5 }
+};
+
+const staggerContainer = {
+  animate: {
+    transition: {
+      staggerChildren: 0.1
+    }
+  }
+};
+
+export default function App() {
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("theme");
+      return saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  }, [isDark]);
+
+  const skills = [
+    { name: "Python", category: "Language", icon: <Code2 className="w-4 h-4" /> },
+    { name: "SQL", category: "Database", icon: <Database className="w-4 h-4" /> },
+    { name: "AWS", category: "Cloud", icon: <Cloud className="w-4 h-4" /> },
+    { name: "Apache Spark", category: "Data Eng", icon: <Zap className="w-4 h-4" /> },
+    { name: "Airflow", category: "Orchestration", icon: <Wind className="w-4 h-4" /> },
+    { name: "Kafka", category: "Streaming", icon: <Activity className="w-4 h-4" /> },
+    { name: "Snowflake", category: "Warehouse", icon: <Layers className="w-4 h-4" /> },
+    { name: "Terraform", category: "IaC", icon: <Server className="w-4 h-4" /> },
+    { name: "Docker", category: "DevOps", icon: <Cpu className="w-4 h-4" /> },
+    { name: "Kubernetes", category: "DevOps", icon: <Server className="w-4 h-4" /> },
+  ];
+
+  const projects = [
+    {
+      title: "ETL Pipeline Architecture",
+      description: "Designed and implemented a scalable ETL pipeline using AWS Glue, S3, and Redshift for large-scale data processing.",
+      tech: ["AWS Glue", "S3", "Redshift", "Python"],
+      link: "#",
+      type: "Data Engineering"
+    },
+    {
+      title: "WellWise Data Engine",
+      description: "Backend data engine for a health app, processing real-time user metrics and generating personalized insights.",
+      tech: ["Lambda", "DynamoDB", "API Gateway", "AWS"],
+      link: "#",
+      type: "Backend & Data"
+    },
+    {
+      title: "Real-time Analytics Dashboard",
+      description: "Streaming data platform using Kafka and Spark Streaming to visualize live business metrics.",
+      tech: ["Kafka", "Spark", "React", "D3.js"],
+      link: "#",
+      type: "Streaming"
+    },
+    {
+      title: "Cloud Infrastructure Automation",
+      description: "Automated deployment of data lakes and warehouses using Terraform and CloudFormation.",
+      tech: ["Terraform", "CloudFormation", "AWS"],
+      link: "#",
+      type: "DevOps"
+    },
+    {
+      title: "QR Menu Analytics",
+      description: "Data collection and reporting system for digital menus, providing cafes with customer behavior insights.",
+      tech: ["Node.js", "PostgreSQL", "AWS"],
+      link: "#",
+      type: "Data Analytics"
+    }
+  ];
+
+  const certifications = [
+    "AWS DevOps Engineer (Global Knowledge/MCIT)",
+    "AWS SysOps Administrator (SAFCP)",
+    "Data Engineering Professional - DataCamp",
+    "Data Engineering Certification - BMI",
+    "PMP - Project Management Professional",
+    "Web Development Certification (U of Michigan)",
+    "OCI Foundations Associate"
+  ];
+
+  return (
+    <div className={`min-h-screen transition-colors duration-500 font-sans selection:bg-indigo-500/30 selection:text-indigo-600 ${isDark ? "bg-zinc-950 text-zinc-300" : "bg-zinc-50 text-zinc-600"}`}>
+      {/* Background Gradients */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className={`absolute -top-[10%] -left-[10%] w-[40%] h-[40%] blur-[120px] rounded-full transition-opacity duration-1000 ${isDark ? "bg-indigo-500/10 opacity-30" : "bg-indigo-500/5 opacity-50"}`} />
+        <div className={`absolute top-[20%] -right-[10%] w-[30%] h-[30%] blur-[120px] rounded-full transition-opacity duration-1000 ${isDark ? "bg-blue-500/10 opacity-30" : "bg-blue-500/5 opacity-50"}`} />
+      </div>
+
+      <main className="relative max-w-5xl mx-auto px-6 py-20 lg:py-32">
+        {/* Navigation / Theme Toggle */}
+        <nav className="fixed top-6 right-6 z-50">
+          <motion.button
+            whileHover={{ scale: 1.1, rotate: 15 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={() => setIsDark(!isDark)}
+            className={`p-3 rounded-2xl border transition-all shadow-lg ${isDark ? "bg-zinc-900 border-zinc-800 text-yellow-400 shadow-indigo-500/10" : "bg-white border-zinc-200 text-zinc-900 shadow-zinc-200/50"}`}
+          >
+            <AnimatePresence mode="wait">
+              {isDark ? (
+                <motion.div
+                  key="sun"
+                  initial={{ opacity: 0, rotate: -90 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  exit={{ opacity: 0, rotate: 90 }}
+                >
+                  <Sun className="w-5 h-5" />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="moon"
+                  initial={{ opacity: 0, rotate: -90 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  exit={{ opacity: 0, rotate: 90 }}
+                >
+                  <Moon className="w-5 h-5" />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.button>
+        </nav>
+
+        {/* Hero Section */}
+        <motion.section 
+          initial="initial"
+          animate="animate"
+          variants={staggerContainer}
+          className="mb-24"
+        >
+          <motion.div 
+            variants={fadeIn} 
+            className={`flex items-center gap-2 font-mono text-sm mb-4 ${isDark ? "text-indigo-400" : "text-indigo-600"}`}
+          >
+            <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
+            Specializing in Data Engineering & Cloud inviorment
+          </motion.div>
+          
+          <motion.h1 
+            variants={fadeIn}
+            className={`text-5xl md:text-7xl font-bold tracking-tight mb-6 transition-colors duration-500 ${isDark ? "text-white" : "text-zinc-900"}`}
+          >
+            Nawaf Nabeel <br />
+            <span className={isDark ? "text-zinc-500" : "text-zinc-400"}>Alsoliae</span>
+          </motion.h1>
+
+          <motion.p 
+            variants={fadeIn}
+            className={`text-lg md:text-xl max-w-2xl leading-relaxed mb-8 transition-colors duration-500 ${isDark ? "text-zinc-400" : "text-zinc-500"}`}
+          >
+            Data Engineer & Cloud Architect. Building robust <span className={`font-medium ${isDark ? "text-white" : "text-zinc-900"}`}>data pipelines</span> and 
+            scalable cloud infrastructure to turn raw data into actionable insights.
+          </motion.p>
+
+          <motion.div variants={fadeIn} className="flex flex-wrap gap-4">
+            <motion.a 
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              href="mailto:yaanawaf@gmail.com"
+              className={`px-6 py-3 font-medium rounded-full transition-all shadow-lg flex items-center gap-2 ${isDark ? "bg-white text-black hover:bg-zinc-200 shadow-white/5" : "bg-zinc-900 text-white hover:bg-zinc-800 shadow-zinc-900/20"}`}
+            >
+              <Mail className="w-4 h-4" />
+              Get in touch
+            </motion.a>
+<motion.a
+  whileHover={{ scale: 1.05, y: -2 }}
+  whileTap={{ scale: 0.95 }}
+  href="https://wa.me/966532002001"
+  target="_blank"
+  rel="noopener noreferrer"
+  className={`px-6 py-3 font-medium rounded-full transition-all shadow-lg flex items-center gap-2 bg-[#25D366] text-white hover:bg-[#1ebe57]`}
+>
+  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  WhatsApp
+</motion.a>
+
+            <motion.a 
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              href="./nawafalsolieacv2.pdf"
+              className={`px-6 py-3 border font-medium rounded-full transition-all shadow-sm flex items-center gap-2 ${isDark ? "bg-zinc-900 text-white border-zinc-800 hover:bg-zinc-800" : "bg-white text-zinc-900 border-zinc-200 hover:bg-zinc-50"}`}
+            >
+              <Download className="w-4 h-4" />
+              Download CV
+            </motion.a>
+            <div className="flex gap-2">
+              <motion.a 
+                whileHover={{ scale: 1.1, rotate: -5 }}
+                whileTap={{ scale: 0.9 }}
+                href="https://linkedin.com/in/nawaf-alsoliae" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className={`p-3 border rounded-full transition-all shadow-sm ${isDark ? "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white" : "bg-white border-zinc-200 text-zinc-600 hover:text-zinc-900"}`}
+              >
+                <Linkedin className="w-5 h-5" />
+              </motion.a>
+              <motion.a 
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+                href="#https://github.com/nawafsoli" 
+                className={`p-3 border rounded-full transition-all shadow-sm ${isDark ? "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white" : "bg-white border-zinc-200 text-zinc-600 hover:text-zinc-900"}`}
+              >
+                <Github className="w-5 h-5" />
+              </motion.a>
+            </div>
+          </motion.div>
+        </motion.section>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          {/* Technical Arsenal - Bento Style */}
+          <motion.section 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6 }}
+            className={`md:col-span-8 border rounded-3xl p-8 shadow-sm transition-colors duration-500 ${isDark ? "bg-zinc-900/50 border-zinc-800 shadow-indigo-500/5" : "bg-white border-zinc-200 shadow-zinc-200/50"}`}
+          >
+            <div className="flex items-center gap-2 mb-8">
+              <Cpu className={`w-5 h-5 ${isDark ? "text-indigo-400" : "text-indigo-600"}`} />
+              <h2 className={`text-xl font-semibold transition-colors duration-500 ${isDark ? "text-white" : "text-zinc-900"}`}>Technical Arsenal</h2>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              {skills.map((skill, idx) => (
+                <motion.div 
+                  key={skill.name}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.05 }}
+                  whileHover={{ y: -5, scale: 1.02 }}
+                  className={`group p-4 border rounded-2xl transition-all duration-300 ${isDark ? "bg-zinc-900 border-zinc-800 hover:border-indigo-500/50" : "bg-zinc-50 border-zinc-100 hover:border-indigo-200 hover:shadow-md hover:shadow-indigo-500/5"}`}
+                >
+                  <div className={`transition-colors mb-2 ${isDark ? "text-zinc-500 group-hover:text-indigo-400" : "text-zinc-400 group-hover:text-indigo-600"}`}>
+                    {skill.icon}
+                  </div>
+                  <div className={`text-sm font-medium transition-colors ${isDark ? "text-zinc-300 group-hover:text-white" : "text-zinc-600 group-hover:text-zinc-900"}`}>
+                    {skill.name}
+                  </div>
+                  <div className={`text-[10px] uppercase tracking-wider mt-1 transition-colors ${isDark ? "text-zinc-600 group-hover:text-zinc-500" : "text-zinc-400 group-hover:text-zinc-500"}`}>
+                    {skill.category}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.section>
+
+          {/* Quick Info */}
+          <motion.section 
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6 }}
+            className="md:col-span-4 bg-indigo-600 rounded-3xl p-8 text-white flex flex-col justify-between shadow-xl shadow-indigo-600/20"
+          >
+            <div>
+              <h2 className="text-2xl font-bold mb-4">Based in Riyadh</h2>
+              <p className="text-indigo-100/80 text-sm leading-relaxed">
+                Open to opportunities in Data Engineering, Cloud Architecture, and DevOps across the Kingdom.
+              </p>
+            </div>
+            <div className="space-y-3 mt-8">
+              <div className="flex items-center gap-3 text-sm">
+                <MapPin className="w-4 h-4 text-indigo-200" />
+                Riyadh, Saudi Arabia
+              </div>
+              <div className="flex items-center gap-3 text-sm">
+                <Phone className="w-4 h-4 text-indigo-200" />
+                +966 53 200 2001
+              </div>
+            </div>
+          </motion.section>
+
+          {/* Past Projects */}
+          <motion.section 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6 }}
+            className="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            <div className="md:col-span-3 flex items-center gap-2 mt-4 mb-2">
+              <Code2 className={`w-5 h-5 ${isDark ? "text-indigo-400" : "text-indigo-600"}`} />
+              <h2 className={`text-xl font-semibold transition-colors duration-500 ${isDark ? "text-white" : "text-zinc-900"}`}>Past Projects</h2>
+            </div>
+            {projects.map((project, idx) => (
+              <motion.div 
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+                whileHover={{ y: -8 }}
+                className={`group p-6 border rounded-3xl transition-all duration-300 ${isDark ? "bg-zinc-900/50 border-zinc-800 hover:border-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/5" : "bg-white border-zinc-200 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-500/5"}`}
+              >
+                <div className="flex justify-between items-start mb-4">
+                  <div className={`text-[10px] uppercase tracking-widest font-bold ${isDark ? "text-indigo-400" : "text-indigo-600"}`}>
+                    {project.type}
+                  </div>
+                  <ExternalLink className={`w-4 h-4 transition-colors ${isDark ? "text-zinc-600 group-hover:text-white" : "text-zinc-400 group-hover:text-zinc-900"}`} />
+                </div>
+                <h3 className={`text-lg font-semibold mb-2 transition-colors ${isDark ? "text-white" : "text-zinc-900"}`}>{project.title}</h3>
+                <p className={`text-sm mb-6 line-clamp-3 transition-colors ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                  {project.description}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map(t => (
+                    <span key={t} className={`px-2 py-1 border rounded-md text-[10px] transition-colors ${isDark ? "bg-zinc-950 border-zinc-800 text-zinc-500" : "bg-zinc-50 border-zinc-100 text-zinc-500"}`}>
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </motion.section>
+
+          {/* Credentials */}
+          <motion.section 
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6 }}
+            className={`md:col-span-12 border rounded-3xl p-8 shadow-sm transition-colors duration-500 ${isDark ? "bg-zinc-900/50 border-zinc-800 shadow-indigo-500/5" : "bg-white border-zinc-200 shadow-zinc-200/50"}`}
+          >
+            <div className="flex items-center gap-2 mb-8">
+              <Award className={`w-5 h-5 ${isDark ? "text-indigo-400" : "text-indigo-600"}`} />
+              <h2 className={`text-xl font-semibold transition-colors duration-500 ${isDark ? "text-white" : "text-zinc-900"}`}>Professional Credentials</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {certifications.map((cert, idx) => (
+                <motion.div 
+                  key={idx}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.05 }}
+                  whileHover={{ x: 5 }}
+                  className={`flex items-center gap-3 p-4 border rounded-2xl group transition-all duration-300 ${isDark ? "bg-zinc-900 border-zinc-800 hover:border-indigo-500/30" : "bg-zinc-50 border-zinc-100 hover:border-indigo-200"}`}
+                >
+                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${isDark ? "bg-indigo-500/10 text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white" : "bg-indigo-500/10 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white"}`}>
+                    <ChevronRight className="w-4 h-4" />
+                  </div>
+                  <span className={`text-sm transition-colors ${isDark ? "text-zinc-300 group-hover:text-white" : "text-zinc-600 group-hover:text-zinc-900"}`}>{cert}</span>
+                </motion.div>
+              ))}
+            </div>
+          </motion.section>
+        </div>
+
+        {/* Footer */}
+        <footer className={`mt-32 pt-8 border-t flex flex-col md:flex-row justify-between items-center gap-6 text-sm transition-colors duration-500 ${isDark ? "border-zinc-900 text-zinc-500" : "border-zinc-200 text-zinc-400"}`}>
+          <div>© 2026 Nawaf Alsoliae. All rights reserved.</div>
+          <div className="flex gap-6">
+            <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="mailto:yaanawaf@gmail.com">Email</motion.a>
+            <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="https://linkedin.com/in/nawaf-alsoliae">LinkedIn</motion.a>
+            <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="#">Resume</motion.a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+}
+
