@@ -132,6 +132,7 @@ export default function App() {
             whileHover={{ scale: 1.1, rotate: 15 }}
             whileTap={{ scale: 0.9 }}
             onClick={() => setIsDark(!isDark)}
+            aria-label="Toggle dark mode"
             className={`p-3 rounded-2xl border transition-all shadow-lg ${isDark ? "bg-zinc-900 border-zinc-800 text-yellow-400 shadow-indigo-500/10" : "bg-white border-zinc-200 text-zinc-900 shadow-zinc-200/50"}`}
           >
             <AnimatePresence mode="wait">
@@ -170,7 +171,7 @@ export default function App() {
             className={`flex items-center gap-2 font-mono text-sm mb-4 ${isDark ? "text-indigo-400" : "text-indigo-600"}`}
           >
             <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
-            Specializing in Data Engineering & Cloud inviorment
+            Specializing in Data Engineering & Cloud Infrastructure
           </motion.div>
           
           <motion.h1 
@@ -216,7 +217,7 @@ export default function App() {
             <motion.a 
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              href="/nawafalsolieacv2.pdf" download="nawafalsolieacv2.pdf"
+              href="/nawafalsolieacv2.pdf" download="Nawaf-Alsoliae-CV.pdf"
               className={`px-6 py-3 border font-medium rounded-full transition-all shadow-sm flex items-center gap-2 ${isDark ? "bg-zinc-900 text-white border-zinc-800 hover:bg-zinc-800" : "bg-white text-zinc-900 border-zinc-200 hover:bg-zinc-50"}`}
             >
               <Download className="w-4 h-4" />
@@ -226,6 +227,7 @@ export default function App() {
               <motion.a 
                 whileHover={{ scale: 1.1, rotate: -5 }}
                 whileTap={{ scale: 0.9 }}
+                aria-label="LinkedIn profile"
                 href="https://linkedin.com/in/nawaf-alsoliae" 
                 target="_blank" 
                 rel="noopener noreferrer" 
@@ -236,6 +238,7 @@ export default function App() {
               <motion.a 
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 whileTap={{ scale: 0.9 }}
+                aria-label="GitHub profile"
                 href="https://github.com/nawafsoli" 
                 target="_blank" 
                 rel="noopener noreferrer" 
@@ -393,7 +396,7 @@ export default function App() {
           <div className="flex gap-6">
             <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="mailto:yaanawaf@gmail.com">Email</motion.a>
             <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="https://linkedin.com/in/nawaf-alsoliae">LinkedIn</motion.a>
-            <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="#">Resume</motion.a>
+            <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="/nawafalsolieacv2.pdf" download="Nawaf-Alsoliae-CV.pdf">Resume</motion.a>
           </div>
         </footer>
       </main>
