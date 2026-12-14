@@ -9,7 +9,6 @@ import {
   Github, 
   Linkedin, 
   Mail, 
-  ExternalLink, 
   Cloud, 
   Code2, 
   Database, 
@@ -17,7 +16,7 @@ import {
   Server, 
   Cpu, 
   Award,
-  ChevronRight,
+  Briefcase,
   MapPin,
   Phone,
   Download,
@@ -58,11 +57,13 @@ export default function App() {
 
   const skills = [
     { name: "Python", category: "Language", icon: <Code2 className="w-4 h-4" /> },
-    { name: "SQL", category: "Database", icon: <Database className="w-4 h-4" /> },
+    { name: "SQL", category: "Language", icon: <Database className="w-4 h-4" /> },
     { name: "AWS", category: "Cloud", icon: <Cloud className="w-4 h-4" /> },
     { name: "Apache Spark", category: "Data Eng", icon: <Zap className="w-4 h-4" /> },
     { name: "Airflow", category: "Orchestration", icon: <Wind className="w-4 h-4" /> },
     { name: "Kafka", category: "Streaming", icon: <Activity className="w-4 h-4" /> },
+    { name: "Splunk", category: "Security Data", icon: <Activity className="w-4 h-4" /> },
+    { name: "Cribl", category: "Log Pipelines", icon: <Layers className="w-4 h-4" /> },
     { name: "Snowflake", category: "Warehouse", icon: <Layers className="w-4 h-4" /> },
     { name: "Terraform", category: "IaC", icon: <Server className="w-4 h-4" /> },
     { name: "Docker", category: "DevOps", icon: <Cpu className="w-4 h-4" /> },
@@ -108,13 +109,14 @@ export default function App() {
   ];
 
   const certifications = [
-    "AWS DevOps Engineer (Global Knowledge/MCIT)",
-    "AWS SysOps Administrator (SAFCP)",
-    "Data Engineering Professional - DataCamp",
-    "Data Engineering Certification - BMI",
-    "PMP - Project Management Professional",
-    "Web Development Certification (U of Michigan)",
-    "OCI Foundations Associate"
+    "AWS DevOps Engineer — Global Knowledge / MCIT",
+    "AWS SysOps Administrator — SAFCP",
+    "Data Engineering Professional — DataCamp",
+    "Data Engineering Certification — BMI",
+    "Project Management Professional (PMP)",
+    "Web Development Certification — University of Michigan",
+    "Oracle Cloud Infrastructure (OCI) Foundations Associate",
+    "CDMP (Certified Data Management Professional) — exam upcoming / in preparation"
   ];
 
   return (
@@ -217,7 +219,7 @@ export default function App() {
             <motion.a 
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              href="/nawafalsolieacv2.pdf" download="Nawaf-Alsoliae-CV.pdf"
+              href="/Nawaf-Alsoliae-CV.pdf" download="Nawaf-Alsoliae-CV.pdf"
               className={`px-6 py-3 border font-medium rounded-full transition-all shadow-sm flex items-center gap-2 ${isDark ? "bg-zinc-900 text-white border-zinc-800 hover:bg-zinc-800" : "bg-white text-zinc-900 border-zinc-200 hover:bg-zinc-50"}`}
             >
               <Download className="w-4 h-4" />
@@ -261,7 +263,7 @@ export default function App() {
           >
             <div className="flex items-center gap-2 mb-8">
               <Cpu className={`w-5 h-5 ${isDark ? "text-indigo-400" : "text-indigo-600"}`} />
-              <h2 className={`text-xl font-semibold transition-colors duration-500 ${isDark ? "text-white" : "text-zinc-900"}`}>Technical Arsenal</h2>
+              <h2 className={`text-xl font-semibold transition-colors duration-500 ${isDark ? "text-white" : "text-zinc-900"}`}>Technical Skills</h2>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {skills.map((skill, idx) => (
@@ -299,7 +301,7 @@ export default function App() {
             <div>
               <h2 className="text-2xl font-bold mb-4">Based in Riyadh</h2>
               <p className="text-indigo-100/80 text-sm leading-relaxed">
-                Open to opportunities in Data Engineering, Cloud Architecture, and DevOps across the Kingdom.
+                Currently SOC at SDAIA via sirar by stc, working with Splunk and Cribl. Open to opportunities in Data Engineering, Cloud Architecture, and DevOps.
               </p>
             </div>
             <div className="space-y-3 mt-8">
@@ -307,14 +309,76 @@ export default function App() {
                 <MapPin className="w-4 h-4 text-indigo-200" />
                 Riyadh, Saudi Arabia
               </div>
-              <div className="flex items-center gap-3 text-sm">
+              <a href="tel:+966532002001" className="flex items-center gap-3 text-sm hover:underline">
                 <Phone className="w-4 h-4 text-indigo-200" />
                 +966 53 200 2001
-              </div>
+              </a>
+              <a href="mailto:yaanawaf@gmail.com" className="flex items-center gap-3 text-sm hover:underline">
+                <Mail className="w-4 h-4 text-indigo-200" />
+                yaanawaf@gmail.com
+              </a>
             </div>
           </motion.section>
 
-          {/* Past Projects */}
+
+          {/* Experience */}
+          <motion.section
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6 }}
+            className="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            <div className="md:col-span-3 flex items-center gap-2 mt-4 mb-2">
+              <Briefcase className={`w-5 h-5 ${isDark ? "text-indigo-400" : "text-indigo-600"}`} />
+              <h2 className={`text-xl font-semibold transition-colors duration-500 ${isDark ? "text-white" : "text-zinc-900"}`}>Experience</h2>
+            </div>
+            {[
+              {
+                role: "SOC",
+                org: "sirar by stc (SDAIA)",
+                period: "November 2026 – Present",
+                points: [
+                  "Monitor and investigate security alerts in Splunk as part of SOC operations for SDAIA.",
+                  "Build and route log pipelines in Cribl, supporting reliable ingestion of security data into Splunk."
+                ]
+              },
+              {
+                role: "Basis Developer",
+                org: "Kaar Tech (SAMI)",
+                period: "December 2025 – November 2026",
+                points: [
+                  "Support Basis development activities for an ERP project.",
+                  "Resolve support tickets and assist the IT team with Basis-related issues."
+                ]
+              },
+              {
+                role: "IT Consultant",
+                org: "Kaar Tech (NCGR)",
+                period: "April 2025 – December 2025",
+                points: [
+                  "Contributed to building a new ERP system for the Ministry of Finance.",
+                  "Supported QA activities for a new e-auction project."
+                ]
+              }
+            ].map((job) => (
+              <div
+                key={job.role + job.org}
+                className={`p-6 border rounded-3xl transition-colors duration-500 ${isDark ? "bg-zinc-900/50 border-zinc-800" : "bg-white border-zinc-200 shadow-sm shadow-zinc-200/50"}`}
+              >
+                <div className={`text-[10px] uppercase tracking-widest font-bold mb-3 ${isDark ? "text-indigo-400" : "text-indigo-600"}`}>{job.period}</div>
+                <h3 className={`text-lg font-semibold transition-colors ${isDark ? "text-white" : "text-zinc-900"}`}>{job.role}</h3>
+                <div className={`text-sm mb-4 transition-colors ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>{job.org}</div>
+                <ul className={`text-sm space-y-2 list-disc pl-5 transition-colors ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                  {job.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </motion.section>
+
+          {/* Selected Projects */}
           <motion.section 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -324,7 +388,7 @@ export default function App() {
           >
             <div className="md:col-span-3 flex items-center gap-2 mt-4 mb-2">
               <Code2 className={`w-5 h-5 ${isDark ? "text-indigo-400" : "text-indigo-600"}`} />
-              <h2 className={`text-xl font-semibold transition-colors duration-500 ${isDark ? "text-white" : "text-zinc-900"}`}>Past Projects</h2>
+              <h2 className={`text-xl font-semibold transition-colors duration-500 ${isDark ? "text-white" : "text-zinc-900"}`}>Selected Projects</h2>
             </div>
             {projects.map((project, idx) => (
               <motion.div 
@@ -340,10 +404,9 @@ export default function App() {
                   <div className={`text-[10px] uppercase tracking-widest font-bold ${isDark ? "text-indigo-400" : "text-indigo-600"}`}>
                     {project.type}
                   </div>
-                  <ExternalLink className={`w-4 h-4 transition-colors ${isDark ? "text-zinc-600 group-hover:text-white" : "text-zinc-400 group-hover:text-zinc-900"}`} />
                 </div>
                 <h3 className={`text-lg font-semibold mb-2 transition-colors ${isDark ? "text-white" : "text-zinc-900"}`}>{project.title}</h3>
-                <p className={`text-sm mb-6 line-clamp-3 transition-colors ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                <p className={`text-sm mb-6 transition-colors ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                   {project.description}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -381,7 +444,7 @@ export default function App() {
                   className={`flex items-center gap-3 p-4 border rounded-2xl group transition-all duration-300 ${isDark ? "bg-zinc-900 border-zinc-800 hover:border-indigo-500/30" : "bg-zinc-50 border-zinc-100 hover:border-indigo-200"}`}
                 >
                   <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${isDark ? "bg-indigo-500/10 text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white" : "bg-indigo-500/10 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white"}`}>
-                    <ChevronRight className="w-4 h-4" />
+                    <Award className="w-4 h-4" />
                   </div>
                   <span className={`text-sm transition-colors ${isDark ? "text-zinc-300 group-hover:text-white" : "text-zinc-600 group-hover:text-zinc-900"}`}>{cert}</span>
                 </motion.div>
@@ -396,7 +459,7 @@ export default function App() {
           <div className="flex gap-6">
             <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="mailto:yaanawaf@gmail.com">Email</motion.a>
             <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="https://linkedin.com/in/nawaf-alsoliae">LinkedIn</motion.a>
-            <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="/nawafalsolieacv2.pdf" download="Nawaf-Alsoliae-CV.pdf">Resume</motion.a>
+            <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="/Nawaf-Alsoliae-CV.pdf" download="Nawaf-Alsoliae-CV.pdf">Resume</motion.a>
           </div>
         </footer>
       </main>
