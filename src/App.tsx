@@ -178,7 +178,7 @@ export default function App() {
           initial="initial"
           animate="animate"
           variants={staggerContainer}
-          className="mb-24"
+          className="mb-24 scroll-mt-28"
         >
           <motion.div 
             variants={fadeIn} 
