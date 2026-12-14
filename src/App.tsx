@@ -219,7 +219,7 @@ export default function App() {
             <motion.a 
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              href="/nawafalsolieacv2.pdf" download="Nawaf-Alsoliae-CV.pdf"
+              href="/Nawaf-Alsoliae-CV.pdf" download="Nawaf-Alsoliae-CV.pdf"
               className={`px-6 py-3 border font-medium rounded-full transition-all shadow-sm flex items-center gap-2 ${isDark ? "bg-zinc-900 text-white border-zinc-800 hover:bg-zinc-800" : "bg-white text-zinc-900 border-zinc-200 hover:bg-zinc-50"}`}
             >
               <Download className="w-4 h-4" />
@@ -459,7 +459,7 @@ export default function App() {
           <div className="flex gap-6">
             <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="mailto:yaanawaf@gmail.com">Email</motion.a>
             <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="https://linkedin.com/in/nawaf-alsoliae">LinkedIn</motion.a>
-            <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="/nawafalsolieacv2.pdf" download="Nawaf-Alsoliae-CV.pdf">Resume</motion.a>
+            <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="/Nawaf-Alsoliae-CV.pdf" download="Nawaf-Alsoliae-CV.pdf">Resume</motion.a>
           </div>
         </footer>
       </main>
