@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import { 
   Github, 
   Linkedin, 
@@ -120,6 +120,7 @@ export default function App() {
   ];
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className={`min-h-screen transition-colors duration-500 font-sans selection:bg-indigo-500/30 selection:text-indigo-600 ${isDark ? "bg-zinc-950 text-zinc-300" : "bg-zinc-50 text-zinc-600"}`}>
       {/* Background Gradients */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
@@ -127,9 +128,18 @@ export default function App() {
         <div className={`absolute top-[20%] -right-[10%] w-[30%] h-[30%] blur-[120px] rounded-full transition-opacity duration-1000 ${isDark ? "bg-blue-500/10 opacity-30" : "bg-blue-500/5 opacity-50"}`} />
       </div>
 
-      <main className="relative max-w-5xl mx-auto px-6 py-20 lg:py-32">
+      <main id="content" className="relative max-w-5xl mx-auto px-6 pt-28 pb-20 lg:pt-36 lg:pb-32">
         {/* Navigation / Theme Toggle */}
-        <nav className="fixed top-6 right-6 z-50">
+        <header className={`fixed top-0 inset-x-0 z-50 backdrop-blur-md border-b transition-colors duration-500 ${isDark ? "bg-zinc-950/80 border-zinc-900" : "bg-zinc-50/80 border-zinc-200"}`}>
+          <nav aria-label="Primary" className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#top" className={`font-semibold tracking-tight transition-colors ${isDark ? "text-white" : "text-zinc-900"}`}>Nawaf Alsoliae</a>
+            <div className={`hidden md:flex items-center gap-6 text-sm transition-colors ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+              <a className="hover:text-indigo-500 transition-colors" href="#skills">Skills</a>
+              <a className="hover:text-indigo-500 transition-colors" href="#experience">Experience</a>
+              <a className="hover:text-indigo-500 transition-colors" href="#projects">Projects</a>
+              <a className="hover:text-indigo-500 transition-colors" href="#credentials">Credentials</a>
+              <a className="hover:text-indigo-500 transition-colors" href="mailto:yaanawaf@gmail.com">Contact</a>
+            </div>
           <motion.button
             whileHover={{ scale: 1.1, rotate: 15 }}
             whileTap={{ scale: 0.9 }}
@@ -159,10 +169,12 @@ export default function App() {
               )}
             </AnimatePresence>
           </motion.button>
-        </nav>
+          </nav>
+        </header>
 
         {/* Hero Section */}
-        <motion.section 
+        <motion.section
+          id="top"
           initial="initial"
           animate="animate"
           variants={staggerContainer}
@@ -181,12 +193,12 @@ export default function App() {
             className={`text-5xl md:text-7xl font-bold tracking-tight mb-6 transition-colors duration-500 ${isDark ? "text-white" : "text-zinc-900"}`}
           >
             Nawaf Nabeel <br />
-            <span className={isDark ? "text-zinc-500" : "text-zinc-400"}>Alsoliae</span>
+            <span className={isDark ? "text-zinc-400" : "text-zinc-500"}>Alsoliae</span>
           </motion.h1>
 
           <motion.p 
             variants={fadeIn}
-            className={`text-lg md:text-xl max-w-2xl leading-relaxed mb-8 transition-colors duration-500 ${isDark ? "text-zinc-400" : "text-zinc-500"}`}
+            className={`text-lg md:text-xl max-w-2xl leading-relaxed mb-8 transition-colors duration-500 ${isDark ? "text-zinc-300" : "text-zinc-600"}`}
           >
             Data Engineer & Cloud Architect. Building robust <span className={`font-medium ${isDark ? "text-white" : "text-zinc-900"}`}>data pipelines</span> and 
             scalable cloud infrastructure to turn raw data into actionable insights.
@@ -208,7 +220,7 @@ export default function App() {
   href="https://wa.me/966532002001"
   target="_blank"
   rel="noopener noreferrer"
-  className={`px-6 py-3 font-medium rounded-full transition-all shadow-lg flex items-center gap-2 bg-[#25D366] text-white hover:bg-[#1ebe57]`}
+  className={`px-6 py-3 font-medium rounded-full transition-all shadow-lg flex items-center gap-2 bg-[#128C4B] text-white hover:bg-[#0F7A3E]`}
 >
   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
@@ -259,7 +271,8 @@ export default function App() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className={`md:col-span-8 border rounded-3xl p-8 shadow-sm transition-colors duration-500 ${isDark ? "bg-zinc-900/50 border-zinc-800 shadow-indigo-500/5" : "bg-white border-zinc-200 shadow-zinc-200/50"}`}
+            id="skills"
+            className={`md:col-span-8 scroll-mt-24 border rounded-3xl p-8 shadow-sm transition-colors duration-500 ${isDark ? "bg-zinc-900/50 border-zinc-800 shadow-indigo-500/5" : "bg-white border-zinc-200 shadow-zinc-200/50"}`}
           >
             <div className="flex items-center gap-2 mb-8">
               <Cpu className={`w-5 h-5 ${isDark ? "text-indigo-400" : "text-indigo-600"}`} />
@@ -282,7 +295,7 @@ export default function App() {
                   <div className={`text-sm font-medium transition-colors ${isDark ? "text-zinc-300 group-hover:text-white" : "text-zinc-600 group-hover:text-zinc-900"}`}>
                     {skill.name}
                   </div>
-                  <div className={`text-[10px] uppercase tracking-wider mt-1 transition-colors ${isDark ? "text-zinc-600 group-hover:text-zinc-500" : "text-zinc-400 group-hover:text-zinc-500"}`}>
+                  <div className={`text-[10px] uppercase tracking-wider mt-1 transition-colors ${isDark ? "text-zinc-400 group-hover:text-zinc-300" : "text-zinc-500 group-hover:text-zinc-600"}`}>
                     {skill.category}
                   </div>
                 </motion.div>
@@ -300,7 +313,7 @@ export default function App() {
           >
             <div>
               <h2 className="text-2xl font-bold mb-4">Based in Riyadh</h2>
-              <p className="text-indigo-100/80 text-sm leading-relaxed">
+              <p className="text-indigo-50 text-sm leading-relaxed">
                 Currently SOC at SDAIA via sirar by stc, working with Splunk and Cribl. Open to opportunities in Data Engineering, Cloud Architecture, and DevOps.
               </p>
             </div>
@@ -327,7 +340,8 @@ export default function App() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6"
+            id="experience"
+            className="md:col-span-12 scroll-mt-24 grid grid-cols-1 md:grid-cols-3 gap-6"
           >
             <div className="md:col-span-3 flex items-center gap-2 mt-4 mb-2">
               <Briefcase className={`w-5 h-5 ${isDark ? "text-indigo-400" : "text-indigo-600"}`} />
@@ -384,7 +398,8 @@ export default function App() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6"
+            id="projects"
+            className="md:col-span-12 scroll-mt-24 grid grid-cols-1 md:grid-cols-3 gap-6"
           >
             <div className="md:col-span-3 flex items-center gap-2 mt-4 mb-2">
               <Code2 className={`w-5 h-5 ${isDark ? "text-indigo-400" : "text-indigo-600"}`} />
@@ -426,7 +441,8 @@ export default function App() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className={`md:col-span-12 border rounded-3xl p-8 shadow-sm transition-colors duration-500 ${isDark ? "bg-zinc-900/50 border-zinc-800 shadow-indigo-500/5" : "bg-white border-zinc-200 shadow-zinc-200/50"}`}
+            id="credentials"
+            className={`md:col-span-12 scroll-mt-24 border rounded-3xl p-8 shadow-sm transition-colors duration-500 ${isDark ? "bg-zinc-900/50 border-zinc-800 shadow-indigo-500/5" : "bg-white border-zinc-200 shadow-zinc-200/50"}`}
           >
             <div className="flex items-center gap-2 mb-8">
               <Award className={`w-5 h-5 ${isDark ? "text-indigo-400" : "text-indigo-600"}`} />
@@ -454,7 +470,7 @@ export default function App() {
         </div>
 
         {/* Footer */}
-        <footer className={`mt-32 pt-8 border-t flex flex-col md:flex-row justify-between items-center gap-6 text-sm transition-colors duration-500 ${isDark ? "border-zinc-900 text-zinc-500" : "border-zinc-200 text-zinc-400"}`}>
+        <footer className={`mt-32 pt-8 border-t flex flex-col md:flex-row justify-between items-center gap-6 text-sm transition-colors duration-500 ${isDark ? "border-zinc-900 text-zinc-400" : "border-zinc-200 text-zinc-500"}`}>
           <div>© 2026 Nawaf Alsoliae. All rights reserved.</div>
           <div className="flex gap-6">
             <motion.a whileHover={{ color: isDark ? "#fff" : "#000" }} href="mailto:yaanawaf@gmail.com">Email</motion.a>
@@ -464,6 +480,7 @@ export default function App() {
         </footer>
       </main>
     </div>
+    </MotionConfig>
   );
 }
 
