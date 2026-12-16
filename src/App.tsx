@@ -59,7 +59,7 @@ export default function App() {
     { name: "Python", category: "Language", icon: <Code2 className="w-4 h-4" /> },
     { name: "SQL", category: "Language", icon: <Database className="w-4 h-4" /> },
     { name: "AWS", category: "Cloud", icon: <Cloud className="w-4 h-4" /> },
-    { name: "Apache Spark", category: "Data Eng", icon: <Zap className="w-4 h-4" /> },
+    { name: "Power BI", category: "BI", icon: <Zap className="w-4 h-4" /> },
     { name: "Airflow", category: "Orchestration", icon: <Wind className="w-4 h-4" /> },
     { name: "Kafka", category: "Streaming", icon: <Activity className="w-4 h-4" /> },
     { name: "Splunk", category: "Security Data", icon: <Activity className="w-4 h-4" /> },
