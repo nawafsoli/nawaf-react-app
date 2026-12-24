@@ -10,6 +10,18 @@ html {
   border-radius: 4px;
 }
 
+/* Subscription calendar month flip */
+@keyframes calendar-flip-next {
+  from { opacity: 0; transform: perspective(900px) rotateX(-72deg); transform-origin: top center; }
+  to { opacity: 1; transform: perspective(900px) rotateX(0deg); transform-origin: top center; }
+}
+@keyframes calendar-flip-prev {
+  from { opacity: 0; transform: perspective(900px) rotateX(72deg); transform-origin: bottom center; }
+  to { opacity: 1; transform: perspective(900px) rotateX(0deg); transform-origin: bottom center; }
+}
+.calendar-flip-next { animation: calendar-flip-next 0.45s ease both; }
+.calendar-flip-prev { animation: calendar-flip-prev 0.45s ease both; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
