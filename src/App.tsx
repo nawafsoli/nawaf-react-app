@@ -4,6 +4,7 @@
  */
 
 import { useState, useEffect } from "react";
+import SubscriptionCalendar from "./SubscriptionCalendar";
 import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import { 
   Github, 
@@ -55,6 +56,24 @@ export default function App() {
     localStorage.setItem("theme", isDark ? "dark" : "light");
   }, [isDark]);
 
+  const [isSubscriptions, setIsSubscriptions] = useState(
+    () => typeof window !== "undefined" && window.location.hash.startsWith("#/subscriptions")
+  );
+  useEffect(() => {
+    const onHash = () => {
+      const subs = window.location.hash.startsWith("#/subscriptions");
+      setIsSubscriptions(subs);
+      if (subs) {
+        window.scrollTo({ top: 0 });
+      } else if (window.location.hash.length > 1) {
+        const id = window.location.hash.slice(1);
+        setTimeout(() => document.getElementById(id)?.scrollIntoView(), 50);
+      }
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
   const skills = [
     { name: "Python", category: "Language", icon: <Code2 className="w-4 h-4" /> },
     { name: "SQL", category: "Language", icon: <Database className="w-4 h-4" /> },
@@ -71,6 +90,13 @@ export default function App() {
   ];
 
   const projects = [
+    {
+      title: "Subscription Calendar",
+      description: "A live tool on this site: every subscription renewal on one spiral calendar, with monthly totals and upcoming renewals. Data stays in your browser.",
+      tech: ["React", "TypeScript", "localStorage"],
+      link: "#/subscriptions",
+      type: "Live Tool"
+    },
     {
       title: "ETL Pipeline Architecture",
       description: "Designed and implemented a scalable ETL pipeline using AWS Glue, S3, and Redshift for large-scale data processing.",
@@ -138,6 +164,7 @@ export default function App() {
               <a className="hover:text-indigo-500 transition-colors" href="#experience">Experience</a>
               <a className="hover:text-indigo-500 transition-colors" href="#projects">Projects</a>
               <a className="hover:text-indigo-500 transition-colors" href="#credentials">Credentials</a>
+              <a className="hover:text-indigo-500 transition-colors" href="#/subscriptions">Subscriptions</a>
               <a className="hover:text-indigo-500 transition-colors" href="mailto:yaanawaf@gmail.com">Contact</a>
             </div>
           <motion.button
@@ -172,6 +199,10 @@ export default function App() {
           </nav>
         </header>
 
+        {isSubscriptions ? (
+          <SubscriptionCalendar isDark={isDark} />
+        ) : (
+        <>
         {/* Hero Section */}
         <motion.section
           id="top"
@@ -420,7 +451,13 @@ export default function App() {
                     {project.type}
                   </div>
                 </div>
-                <h3 className={`text-lg font-semibold mb-2 transition-colors ${isDark ? "text-white" : "text-zinc-900"}`}>{project.title}</h3>
+                <h3 className={`text-lg font-semibold mb-2 transition-colors ${isDark ? "text-white" : "text-zinc-900"}`}>
+                    {project.link !== "#" ? (
+                      <a href={project.link} className="hover:text-indigo-500 transition-colors">{project.title} →</a>
+                    ) : (
+                      project.title
+                    )}
+                  </h3>
                 <p className={`text-sm mb-6 transition-colors ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                   {project.description}
                 </p>
@@ -468,6 +505,9 @@ export default function App() {
             </div>
           </motion.section>
         </div>
+
+        </>
+        )}
 
         {/* Footer */}
         <footer className={`mt-32 pt-8 border-t flex flex-col md:flex-row justify-between items-center gap-6 text-sm transition-colors duration-500 ${isDark ? "border-zinc-900 text-zinc-400" : "border-zinc-200 text-zinc-500"}`}>
